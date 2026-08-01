@@ -1,0 +1,57 @@
+{
+  "$schema": "https://github.com/Lucas-Belucci-Bellini/baluarte-docs/blob/main/contrato.schema.json",
+  "nome": "baluarte-arsenal",
+  "titulo": "Arsenal militar",
+  "versao": "0.0.0",
+  "maturidade": "backlog",
+  "dono": "Lucas-Belucci-Bellini",
+  "responsabilidade": "Dados e experiência do arsenal militar, wiki de Arma 3 e o hub /militar.",
+  "onda": 3,
+  "prioridade": "P1",
+  "rotas": [
+    "/militar",
+    "/arsenal",
+    "/arsenal-expandido",
+    "/armas-por-pais",
+    "/enciclopedia-militar",
+    "/tecnologia-militar",
+    "/poder-militar",
+    "/orcamentos-militares",
+    "/organizacao-militar",
+    "/forcas-armadas",
+    "/historia-militar",
+    "/batalhas-historicas",
+    "/guerras-conflitos",
+    "/taticas-estrategias",
+    "/wiki-arma3",
+    "/arma3-tutorial",
+    "/modpack",
+    "/zomboid",
+    "/zomboid-admin"
+  ],
+  "eventos": {
+    "emite": [],
+    "consome": [
+      "route:change"
+    ]
+  },
+  "dependencias": [
+    "baluarte-core",
+    "baluarte-shell",
+    "baluarte-data"
+  ],
+  "dependentes": [
+    "baluarte-elites"
+  ],
+  "integracao": {
+    "modo": "modulo-esm",
+    "orquestrador": "baluarte-core",
+    "registro": "registrarModulo(contrato, montar)",
+    "status": "proposto"
+  },
+  "inventario": {
+    "origem": "Lucas-Belucci-Bellini/Projeto-Baluarte",
+    "gerado_em": "2026-08-01",
+    "arquivos": 97
+  }
+}
