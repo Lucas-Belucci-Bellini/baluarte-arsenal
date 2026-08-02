@@ -11,7 +11,7 @@
 export default {
   nome: 'arsenal',
   versao: '0.1.0',
-  contrato: '1.0.0',
+  contrato: '1.1.0',
   natureza: 'paginas',
 
   /* Vazio de propósito: nada foi extraído ainda. Declarar rota cujo load
@@ -41,6 +41,20 @@ export default {
     { path: '/wiki-arma3', titulo: 'Wiki de Arma 3', peso: 'leve', origem: 'src/pages/wiki-arma3.js' },
     { path: '/arma3-tutorial', titulo: 'Bíblia do Arma 3', peso: 'leve', origem: 'src/pages/arma3-tutorial.js' },
     { path: '/modpack', titulo: 'Modpacks', peso: 'leve', origem: 'src/pages/modpack.js' },
+  ],
+
+  /* O que este domínio expõe na home (contrato §1.2, decisão D-003). A home
+   * renderiza sem saber de onde veio: nada de ela importar dataset daqui.
+   * `total` é número declarado — por isso vem com `fonte`, que é a regra do
+   * projeto. `itens` é lazy, então a prateleira não pesa no boot da web. */
+  destaques: [
+    {
+      rotulo: 'Arsenal',
+      rota: '/arsenal',
+      total: 251,
+      fonte: 'src/data/arsenal.js — export TOTAL (== ARSENAL.length, medido em 2026-08-02)',
+      itens: () => import('./src/destaques.js'),
+    },
   ],
 
   /* Declarar é obrigatório: evento não declarado é acoplamento escondido. */
